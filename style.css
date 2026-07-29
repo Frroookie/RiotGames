@@ -1,0 +1,183 @@
+/* Rift Report - styles for the riot games site
+   theme: richer riot-inspired palette with stronger contrast and editorial flair */
+
+:root {
+  --bg: #24131d;
+  --bg-card: #2f1a28;
+  --border: #4a2d3d;
+  --text: #f8ecef;
+  --text-dim: #d1b3be;
+  --red: #ff4d6d;
+  --gold: #f1b54d;
+  --font-head: 'Bitter', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background:
+    radial-gradient(circle at top, #3a2030 0%, #24131d 55%, #170d13 100%);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.65;
+}
+
+a { color: var(--red); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  border-bottom: 2px solid var(--gold);
+  padding: 1.2rem 1.5rem;
+  background: linear-gradient(90deg, #2f1a28 0%, #3a2030 100%);
+}
+
+.topbar-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.brand {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+}
+
+.brand span { color: var(--red); }
+
+.topnav {
+  display: flex;
+  gap: 1.4rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.topnav a { color: var(--text-dim); }
+
+.topnav a.current {
+  color: var(--text);
+  border-bottom: 2px solid var(--red);
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.kicker {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin-bottom: 0.7rem;
+}
+
+h1 {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  line-height: 1.15;
+}
+
+h2 {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  margin: 2.2rem 0 0.9rem;
+}
+
+p { color: var(--text-dim); margin-bottom: 1rem; max-width: 700px; }
+
+.lede {
+  font-size: 1.1rem;
+  color: var(--text);
+  max-width: 650px;
+  margin-bottom: 2rem;
+}
+
+.page-links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.page-link {
+  display: block;
+  background: linear-gradient(180deg, #321d2b 0%, #2a1521 100%);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--border);
+  border-radius: 6px;
+  padding: 1.5rem;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.page-link.lol { border-top-color: var(--gold); }
+.page-link.val { border-top-color: var(--red); }
+
+.page-link:hover {
+  text-decoration: none;
+  transform: translateY(-1px);
+  border-color: var(--red);
+}
+
+.page-link h3 {
+  font-family: var(--font-head);
+  color: var(--text);
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.page-link p { font-size: 0.92rem; margin-bottom: 0; }
+
+.fact-list {
+  list-style: none;
+  margin: 1rem 0 1.5rem;
+}
+
+.fact-list li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-dim);
+  padding-left: 1.2rem;
+  position: relative;
+}
+
+.fact-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--red);
+}
+
+.disclaimer {
+  background: rgba(212, 175, 55, 0.08);
+  border-left: 3px solid var(--gold);
+  padding: 1rem 1.2rem;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.92rem;
+  margin: 2rem 0;
+}
+
+.disclaimer p { color: var(--text); margin-bottom: 0; }
+
+footer {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+  .page-links { grid-template-columns: 1fr; }
+  .topnav { gap: 0.9rem; font-size: 0.78rem; }
+}
